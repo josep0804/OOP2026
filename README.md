@@ -582,5 +582,7 @@ public class Main {
     }
 }
 ```
+<img width="520" height="260" alt="image" src="https://github.com/user-attachments/assets/09ca3c5e-35f1-47cf-87ff-4a82e969037f" />
+
 
 
