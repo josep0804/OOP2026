@@ -550,7 +550,6 @@ public class Main {
             char input = sc.next().toLowerCase().charAt(0);
 
             if (input == 'q') {
-                System.out.println("게임을 종료합니다.");
                 break;
             }
 
@@ -570,13 +569,11 @@ public class Main {
 
             if (win) {
                 printBoard();
-                System.out.println("축하합니다! 2048을 만들었습니다!");
                 break;
             }
 
             if (gameOver()) {
                 printBoard();
-                System.out.println("게임 오버!");
                 break;
             }
         }
