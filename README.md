@@ -389,5 +389,201 @@ public class Main {
 ```
 <img width="732" height="432" alt="{40ACA7CD-0150-4966-8837-F872F9C4433F}" src="https://github.com/user-attachments/assets/0b09079d-529d-48db-bf90-96da961dce95" />
 
+```
+java
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main {
+
+    static int[][] board = new int[4][4];
+    static Random random = new Random();
+
+    static void addNumber() {
+        int empty = 0;
+
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (board[i][j] == 0) {
+                    empty++;
+                }
+            }
+        }
+
+        if (empty == 0) return;
+
+        int pos = random.nextInt(empty);
+
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (board[i][j] == 0) {
+                    if (pos == 0) {
+                        board[i][j] = random.nextInt(10) == 0 ? 4 : 2;
+                        return;
+                    }
+                    pos--;
+                }
+            }
+        }
+    }
+
+    static void printBoard() {
+        System.out.println("---------------------");
+
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                System.out.printf("%5d", board[i][j]);
+            }
+            System.out.println();
+        }
+
+        System.out.println("---------------------");
+    }
+
+    static boolean moveLeft() {
+        boolean changed = false;
+
+        for (int i = 0; i < 4; i++) {
+            int[] temp = new int[4];
+            int index = 0;
+
+            for (int j = 0; j < 4; j++) {
+                if (board[i][j] != 0) {
+                    temp[index++] = board[i][j];
+                }
+            }
+
+            for (int j = 0; j < 3; j++) {
+                if (temp[j] != 0 && temp[j] == temp[j + 1]) {
+                    temp[j] *= 2;
+                    temp[j + 1] = 0;
+                }
+            }
+
+            int[] result = new int[4];
+            index = 0;
+
+            for (int j = 0; j < 4; j++) {
+                if (temp[j] != 0) {
+                    result[index++] = temp[j];
+                }
+            }
+
+            for (int j = 0; j < 4; j++) {
+                if (board[i][j] != result[j]) {
+                    changed = true;
+                }
+                board[i][j] = result[j];
+            }
+        }
+
+        return changed;
+    }
+
+    static void rotate() {
+        int[][] temp = new int[4][4];
+
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                temp[j][3 - i] = board[i][j];
+            }
+        }
+
+        board = temp;
+    }
+
+    static boolean move(char direction) {
+        int count;
+
+        switch (direction) {
+            case 'a': count = 0; break;
+            case 's': count = 1; break;
+            case 'd': count = 2; break;
+            case 'w': count = 3; break;
+            default: return false;
+        }
+
+        for (int i = 0; i < count; i++) {
+            rotate();
+        }
+
+        boolean changed = moveLeft();
+
+        for (int i = 0; i < (4 - count) % 4; i++) {
+            rotate();
+        }
+
+        return changed;
+    }
+
+    static boolean gameOver() {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (board[i][j] == 0) return false;
+
+                if (j < 3 && board[i][j] == board[i][j + 1])
+                    return false;
+
+                if (i < 3 && board[i][j] == board[i + 1][j])
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        addNumber();
+        addNumber();
+
+        while (true) {
+            printBoard();
+
+            System.out.println("이동 방향을 입력하세요.");
+            System.out.println("W: 위  A: 왼쪽  S: 아래  D: 오른쪽");
+            System.out.println("Q: 종료");
+
+            char input = sc.next().toLowerCase().charAt(0);
+
+            if (input == 'q') {
+                System.out.println("게임을 종료합니다.");
+                break;
+            }
+
+            if (move(input)) {
+                addNumber();
+            }
+
+            boolean win = false;
+
+            for (int i = 0; i < 4; i++) {
+                for (int j = 0; j < 4; j++) {
+                    if (board[i][j] == 2048) {
+                        win = true;
+                    }
+                }
+            }
+
+            if (win) {
+                printBoard();
+                System.out.println("축하합니다! 2048을 만들었습니다!");
+                break;
+            }
+
+            if (gameOver()) {
+                printBoard();
+                System.out.println("게임 오버!");
+                break;
+            }
+        }
+
+        sc.close();
+    }
+}
+```
 
 
